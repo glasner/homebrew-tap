@@ -1,3 +1,5 @@
+require_relative "../lib/private_strategy"
+
 class Tsk < Formula
   desc "Workflow chat and task coordination in Rex"
   homepage "https://github.com/glasner/tsk"
@@ -5,12 +7,16 @@ class Tsk < Formula
   license "MIT"
 
   on_arm do
-    url "https://api.github.com/repos/glasner/tsk/releases/assets/907513115", headers: ["Accept: application/octet-stream"]
+    url "https://api.github.com/repos/glasner/tsk/releases/assets/907513115",
+        using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
+        headers: ["Accept: application/octet-stream"]
     sha256 "736b54cc094296a048870a70d334247f3156bae2ff7dc9f03057c3de3b6bba17"
   end
 
   on_intel do
-    url "https://api.github.com/repos/glasner/tsk/releases/assets/907511779", headers: ["Accept: application/octet-stream"]
+    url "https://api.github.com/repos/glasner/tsk/releases/assets/907511779",
+        using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
+        headers: ["Accept: application/octet-stream"]
     sha256 "c89fa23e097c5d8d2b9437835d92d520cf4041122137709aff3cf9337ba5a875"
   end
 
