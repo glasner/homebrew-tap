@@ -11,7 +11,12 @@ class GitHubPrivateRepositoryReleaseDownloadStrategy < CurlDownloadStrategy
     if token.empty?
       raise CurlDownloadStrategyError,
             "HOMEBREW_GITHUB_API_TOKEN is required to download private release assets.\n" \
-            "Run: HOMEBREW_GITHUB_API_TOKEN=$(gh auth token) brew install glasner/tap/tsk"
+            "If you have the GitHub CLI (gh) signed in, run:\n" \
+            "  HOMEBREW_GITHUB_API_TOKEN=$(gh auth token) brew install glasner/tap/tsk\n" \
+            "Without gh, create a GitHub personal access token with Contents: read on\n" \
+            "the glasner/tsk repository (https://github.com/settings/personal-access-tokens),\n" \
+            "then run:\n" \
+            "  HOMEBREW_GITHUB_API_TOKEN=<your-token> brew install glasner/tap/tsk"
     end
 
     headers = Array(meta[:headers]).reject { |h| h.match?(/\A\s*Authorization:/i) }
