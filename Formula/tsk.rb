@@ -6,14 +6,12 @@ class Tsk < Formula
   version "0.0.6"
   license "MIT"
 
-  on_arm do
+  if Hardware::CPU.arm?
     url "https://api.github.com/repos/glasner/tsk/releases/assets/960052119",
         using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
         headers: ["Accept: application/octet-stream"]
     sha256 "7f6432403d67f577b26a7c30e580df2f7efe550327ef45697150b630c7c29d96"
-  end
-
-  on_intel do
+  else
     url "https://api.github.com/repos/glasner/tsk/releases/assets/960050261",
         using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
         headers: ["Accept: application/octet-stream"]
@@ -21,6 +19,8 @@ class Tsk < Formula
   end
 
   depends_on :macos
+
+  conflicts_with "tsk-rc", because: "both install the tsk binary"
 
   def install
     bin.install "tsk"

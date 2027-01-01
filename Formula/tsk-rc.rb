@@ -6,14 +6,12 @@ class TskRc < Formula
   version "0.0.7-rc.1"
   license "MIT"
 
-  on_arm do
+  if Hardware::CPU.arm?
     url "https://api.github.com/repos/glasner/tsk/releases/assets/984765394",
         using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
         headers: ["Accept: application/octet-stream"]
     sha256 "0f66429afd42b2219a0d4b9d9cef5de134f680ecf90560cf2431c0aee0c021ea"
-  end
-
-  on_intel do
+  else
     url "https://api.github.com/repos/glasner/tsk/releases/assets/984763084",
         using:   GitHubPrivateRepositoryReleaseDownloadStrategy,
         headers: ["Accept: application/octet-stream"]
